@@ -1,0 +1,7 @@
+# Пути относительно домашней папки
+README.md
+.config/chezmoi/chezmoi.toml
+.config/opencode/service.json
+.config/opencode/auth.json
+.local/share/opencode
+.local/share/opencode/**

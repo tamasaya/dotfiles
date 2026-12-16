@@ -1,0 +1,19 @@
+# Локальные ключи и данные для входа
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+auth.json
+credentials.json
+secrets.json
+
+# Служебные файлы OpenCode и локальные пути chezmoi
+service.json
+*.db
+*.db-shm
+*.db-wal
+*.log
+node_modules/
+dot_config/chezmoi/chezmoi.toml
+dot_local/share/opencode/
