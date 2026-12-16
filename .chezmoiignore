@@ -6,3 +6,5 @@ AGENTS.md
 .config/opencode/auth.json
 .local/share/opencode
 .local/share/opencode/**
+cache
+cache/**

@@ -1,12 +1,13 @@
 # dotfiles
 
-Личные настройки для Windows. Chezmoi разворачивает настройки OpenCode, общие правила, пять творческих навыков и плагин RTK. Проверено на OpenCode 2.5.1.
+Личные настройки для Windows. Chezmoi разворачивает настройки OpenCode, общие правила, один активный навык для создания персонажей и плагин RTK. Остальные навыки в папке `cache/skills/`. Проверено на OpenCode 2.5.1.
 
 | В репозитории | На компьютере |
 | --- | --- |
 | `dot_config/opencode/opencode.jsonc` | `~/.config/opencode/opencode.jsonc` |
 | `dot_config/opencode/AGENTS.md.tmpl` | `~/.config/opencode/AGENTS.md` |
 | `dot_agents/skills/` | `~/.agents/skills/` |
+| `cache/skills/` | Не разворачивается, только хранение |
 | `dot_config/opencode/plugins/rtk.ts` | `~/.config/opencode/plugins/rtk.ts` |
 
 ## Восстановление на новом ПК
@@ -48,21 +49,19 @@ chezmoi status
 
 [Навыки](https://opencode.ai/docs/skills/) подключаются по задаче. Модель видит описания доступных навыков и может загрузить нужную инструкцию сама. Для явного вызова введи `@имя-навыка` в запросе. В общих правилах агенту поручено один раз сообщать о каждом использованном навыке в рамках задачи.
 
-## Навыки для работы с видео
+## Навыки
 
-Храни исходники в `dot_agents/skills/<имя>/SKILL.md`. Chezmoi разворачивает их в `~/.agents/skills/`. Это общий каталог. Его видят OpenCode и другие клиенты с поддержкой этого пути.
+Активные навыки лежат в `dot_agents/skills/<имя>/SKILL.md`. Chezmoi разворачивает их в `~/.agents/skills/`. Этот каталог видят OpenCode и другие клиенты.
 
 | Вызов в OpenCode | Задача |
 | --- | --- |
-| `@character-design-continuity` | Внешность, ракурсы, постоянство деталей между планами |
-| `@performance-direction` | Намерение, взгляд, мимика, дыхание и реакция слушателя |
-| `@anime-animation-production` | Рисованная анимация, ключевые позы и ритм |
-| `@sound-design-foley` | Шумы, акустика и тишина по времени |
-| `@higgsfield-video-prompt` | Готовый видеопромпт для ручной вставки, проверка тайминга |
+| `@create-character-photo` | Сбор данных о персонаже и промпт листа из трёх ракурсов. На любой вопрос можно ответить «пропуск» |
 
-В обычной беседе опиши задачу своими словами. Если важен конкретный навык, укажи его через `@`. Навыки готовят текст. Они не отправляют запросы в Higgsfield. Для экономии контекста подробные выдержки на английском вынесены в `references/guide.md` у каждого навыка.
+Эталонные промпты навыка лежат в `references/examples/`. Навык готовит только текст и ничего не отправляет на генерацию.
 
-Это русские адаптации пяти разделов [generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production) с [лицензией MIT](dot_agents/skills/generative-media-skills.LICENSE.txt). Для пятого за основу взят `storyboard-previsualization` и учтено [руководство Higgsfield](https://higgsfield.ai/enterprise-help-center/platform/prompting).
+### Кэш навыков
+
+Скачанные навыки, которые пока не нужны, хранятся в `cache/skills/`. Chezmoi эту папку не разворачивает: она указана в `.chezmoiignore`. Список и источники описаны в [cache/README.md](cache/README.md). Чтобы включить навык, перенеси его папку в `dot_agents/skills/` и примени изменения.
 
 Чтобы добавить ещё один навык, положи его папку с файлом `SKILL.md` рядом с остальными. Проверь, что в начале файла есть поля `name` и `description`. Просмотри скрипты и требования стороннего навыка перед использованием. Если редактируешь исходники в репозитории, команда `chezmoi add` не нужна.
 
