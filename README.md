@@ -1,83 +1,255 @@
 # dotfiles
 
-Личные настройки для Windows. Chezmoi разворачивает настройки OpenCode, общие правила, один активный навык для создания персонажей и плагин RTK. Остальные навыки в папке `cache/skills/`. Проверено на OpenCode 2.5.1.
+Личные настройки OpenCode для Windows. Chezmoi разворачивает конфигурацию, общие инструкции, два навыка и плагин RTK. Claude Code устанавливается отдельно. Его вход и ключи остаются на конкретном компьютере.
 
-| В репозитории | На компьютере |
+[Claude Code](#claude-code) · [OpenCode](#opencode) · [Новый ПК](#восстановление-на-новом-пк) · [Изменение настроек](#изменение-настроек) · [Навыки](#навыки) · [RTK](#rtk)
+
+## Где что лежит
+
+Источник настроек — рабочая папка Git, которую показывает `chezmoi source-path`. На этом ПК это `D:\Tamasya\dotfiles`. Chezmoi читает файлы с диска, включая изменения до коммита. Программы читают развёрнутые копии из домашней папки `$HOME`.
+
+| В репозитории | После `chezmoi apply` |
 | --- | --- |
-| `dot_config/opencode/opencode.jsonc` | `~/.config/opencode/opencode.jsonc` |
-| `dot_config/opencode/AGENTS.md.tmpl` | `~/.config/opencode/AGENTS.md` |
-| `dot_agents/skills/` | `~/.agents/skills/` |
-| `cache/skills/` | Не разворачивается, только хранение |
-| `dot_config/opencode/plugins/rtk.ts` | `~/.config/opencode/plugins/rtk.ts` |
+| [dot_config/opencode/opencode.jsonc](dot_config/opencode/opencode.jsonc) | `~/.config/opencode/opencode.jsonc` |
+| [dot_config/opencode/AGENTS.md.tmpl](dot_config/opencode/AGENTS.md.tmpl) и [общие правила](.chezmoitemplates/common-rules.md) | `~/.config/opencode/AGENTS.md` |
+| [dot_agents/skills/](dot_agents/skills/) | `~/.agents/skills/` |
+| [dot_config/opencode/plugins/](dot_config/opencode/plugins/) | `~/.config/opencode/plugins/` |
+
+Корневой [AGENTS.md](AGENTS.md) относится к работе с самим `dotfiles`. Он, этот README и [архив навыков](cache/skills/) исключены из развёртывания через [.chezmoiignore](.chezmoiignore).
+
+## Переменные окружения и ключи
+
+Примеры рассчитаны на Windows PowerShell 5.1 и PowerShell 7. Выбери один способ входа для каждого клиента. Для Claude Code с ключом начни со [скрытого ввода](#прямой-ключ-anthropic-на-один-сеанс) или [файла `.env`](#вариант-с-файлом-env).
+
+| Где работаешь | Что использовать |
+| --- | --- |
+| Claude Code с подпиской Claude | Вход через `/login` |
+| Claude Code с прямым ключом Anthropic Console | `ANTHROPIC_API_KEY` |
+| OpenCode с DeepSeek через TokenRouter | `TOKENROUTER_API_KEY` или сохранённый вход в TokenRouter |
+| OpenCode с Claude через TokenWave | `TOKENWAVE_API_KEY` после замены значения `apiKey` в конфиге, см. ниже |
+
+`$env:ИМЯ` — переменная текущего процесса PowerShell. Запущенные из него программы наследуют её. Файл `.env` — обычный текст на диске. Ниже он читается явно. Значение переменной и строка в файле могут отличаться.
+
+**Не вставляй ключ в текст команды, чат или Git.** В примерах со скрытым вводом вставляй его после приглашения `Read-Host`. Пользовательские переменные Windows и `.env` хранят значения открытым текстом. В обычной переписке достаточно сообщить, вернула ли проверка `True` или `False`. Если ключ уже попал в историю Git или был опубликован, [отзови и замени его](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+## Claude Code
+
+Для команды `claude` нужен [Claude Code CLI](https://code.claude.com/docs/en/setup). Если он ещё не установлен, выполни `winget install Anthropic.ClaudeCode` и открой новый PowerShell.
+
+### Вход по подписке
+
+Запусти `claude` и введи `/login`. Выбери вход через аккаунт Claude. Для проверки введи `/status` внутри Claude Code.
+
+### Прямой ключ Anthropic на один сеанс
+
+Нужен ключ из [Anthropic Console](https://console.anthropic.com/). Вызовы с ним оплачиваются через API. При интерактивном запуске Claude Code может попросить подтвердить использование ключа вместо подписки. В режиме `claude -p` ключ используется без такого подтверждения.
+
+Открой отдельное окно PowerShell и проверь, задан ли сторонний шлюз. Для прямого подключения оба должны быть `False`.
+
+```powershell
+[bool]$env:ANTHROPIC_BASE_URL
+[bool]$env:ANTHROPIC_AUTH_TOKEN
+```
+
+Если флаг равен `True`, проверь, куда направляются запросы. Для прямого доступа можно убрать эти переопределения **только из текущего окна** командой `Remove-Item Env:ANTHROPIC_BASE_URL, Env:ANTHROPIC_AUTH_TOKEN -ErrorAction SilentlyContinue`. Также проверь раздел `env` в настройках Claude Code, если задавал шлюз там.
+
+Введи ключ и запусти клиент из того же окна.
+
+```powershell
+$secret = Read-Host 'Ключ Anthropic' -AsSecureString
+try {
+    if ($secret.Length -eq 0) { throw 'Пустой ключ' }
+    $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+} finally {
+    $secret.Dispose()
+}
+[bool]$env:ANTHROPIC_API_KEY
+claude
+```
+
+`True` означает, что переменная заполнена. Проверить способ входа можно через `/status` в Claude Code или `claude auth status --text` в PowerShell. После изменения переменной перезапусти клиент. Для временного доступа закрой окно после работы.
+
+### Вариант с файлом .env
+
+Этот вариант заменяет ручной ввод при каждом запуске. Создай локальный файл вне репозитория.
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.claude" | Out-Null
+$path = Join-Path $HOME '.claude\.env'
+if (-not (Test-Path -LiteralPath $path)) {
+    New-Item -ItemType File -Path $path | Out-Null
+}
+notepad.exe $path
+```
+
+В Блокноте сохрани файл под именем `.env` в UTF-8. Добавь одну строку по образцу, заменив правую часть своим ключом, без кавычек, пробелов и комментария. Проверь, что имя не стало `.env.txt`.
+
+```dotenv
+ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY
+```
+
+В новом окне PowerShell загрузи только эту переменную и запусти Claude Code. Блок рассчитан на указанный выше простой формат. Остальные строки файла как команды не выполняются.
+
+```powershell
+& {
+    if ($env:ANTHROPIC_BASE_URL -or $env:ANTHROPIC_AUTH_TOKEN) {
+        throw 'Сначала проверь настройки шлюза Anthropic'
+    }
+    $path = Join-Path $HOME '.claude\.env'
+    $lines = @(Get-Content -LiteralPath $path -Encoding UTF8 -ErrorAction Stop |
+        Where-Object { $_ -cmatch '^ANTHROPIC_API_KEY=' })
+    if ($lines.Count -ne 1) { throw 'Нужна одна строка ANTHROPIC_API_KEY=...' }
+    $key = $lines[0].Substring('ANTHROPIC_API_KEY='.Length)
+    if ($key -notmatch '^[A-Za-z0-9._-]+$' -or $key -eq 'YOUR_ANTHROPIC_API_KEY') {
+        throw 'Проверь значение ключа в .env'
+    }
+    $env:ANTHROPIC_API_KEY = $key
+    claude
+}
+```
+
+### Как сохранить или удалить переменную Windows
+
+Если хочешь запускать `claude` в новых терминалах без `.env`, после скрытого ввода и выхода из Claude Code сохрани значение на уровне текущего пользователя. Тогда оно будет доступно и другим новым процессам этого пользователя.
+
+```powershell
+if ($env:ANTHROPIC_API_KEY) {
+    [Environment]::SetEnvironmentVariable('ANTHROPIC_API_KEY', $env:ANTHROPIC_API_KEY, 'User')
+}
+```
+
+Полностью перезапусти терминал. Проверить наличие сохранённой переменной можно без вывода ключа.
+
+```powershell
+[bool][Environment]::GetEnvironmentVariable('ANTHROPIC_API_KEY', 'User')
+```
+
+Чтобы вернуться к подписке, удали эту переменную из профиля Windows и текущего окна, затем заново запусти `claude`. Файл `.env` останется на диске. Если он больше не нужен, удали его отдельно.
+
+```powershell
+[Environment]::SetEnvironmentVariable('ANTHROPIC_API_KEY', $null, 'User')
+Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
+```
+
+### Если ключ выдал посредник
+
+Для [шлюза Claude Code](https://code.claude.com/docs/en/llm-gateway) бери адрес и схему входа из инструкции посредника. `ANTHROPIC_BASE_URL` задаёт адрес, `ANTHROPIC_AUTH_TOKEN` передаётся как Bearer-токен. Ключ посредника и прямой ключ Anthropic храни отдельно. Не подставляй адрес OpenCode с суффиксом `/v1` в Claude Code без подтверждения провайдера.
+
+Справка по [переменным Claude Code](https://code.claude.com/docs/en/env-vars), [выбору авторизации](https://code.claude.com/docs/en/authentication) и [областям действия переменных PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-5.1).
+
+## OpenCode
+
+В [конфигурации](dot_config/opencode/opencode.jsonc) есть два независимых подключения. В OpenCode 2 поддерживаются [параметры обоих форматов](https://opencode.ai/docs/migrate-v1/), поэтому имена разделов различаются.
+
+| Провайдер | Раздел | Модели в конфиге |
+| --- | --- | --- |
+| TokenRouterTest | `providers.tokenrouter` | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` |
+| TokenWave | `provider.tokenwave` | Основная `tokenwave/claude-sonnet-5`, вспомогательная `tokenwave/claude-haiku-5-5` |
+
+Это идентификаторы из файла. Доступ зависит от ключа провайдера. Для смены модели в текущем чате открой `/models`. Выбор в текущей сессии может отличаться от значения по умолчанию.
+
+### TokenRouter
+
+Конфиг уже указывает имя `TOKENROUTER_API_KEY` для `https://api.tokenrouter.com/v1`. Если ключ сохранён в переменных пользователя Windows, в новом терминале проверь его наличие.
+
+```powershell
+[bool][Environment]::GetEnvironmentVariable('TOKENROUTER_API_KEY', 'User')
+[bool]$env:TOKENROUTER_API_KEY
+```
+
+Если первая проверка вернула `True`, а вторая `False`, полностью перезапусти терминал. Если ключа в Windows нет, можно выполнить `opencode auth login tokenrouter` и ввести ключ в запрос OpenCode. Сохранённый вход имеет приоритет над переменной.
+
+### TokenWave
+
+Перед коммитом проверь `provider.tokenwave.options.apiKey`. Если в нём записан сам ключ, убери его из исходника. Файл уже отслеживается Git, поэтому `.gitignore` его не защитит. Сначала перенеси ключ в локальную переменную.
+
+```powershell
+$secret = Read-Host 'Ключ TokenWave' -AsSecureString
+try {
+    if ($secret.Length -eq 0) { throw 'Пустой ключ' }
+    $env:TOKENWAVE_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+} finally {
+    $secret.Dispose()
+}
+[bool]$env:TOKENWAVE_API_KEY
+```
+
+В `dot_config/opencode/opencode.jsonc` замени **только значение** поля `apiKey` внутри `provider.tokenwave.options`. Сохрани остальные поля и список моделей. Внутри объекта `options` должны остаться эти две настройки.
+
+```json
+{
+  "baseURL": "https://tokenwave.ru/v1",
+  "apiKey": "{env:TOKENWAVE_API_KEY}"
+}
+```
+
+[OpenCode подставляет значение при загрузке конфигурации](https://opencode.ai/docs/config/#variables). Без переменной подставится пустая строка. Пока в рабочей копии есть секрет, полный `diff` может показать старую строку. Просмотри обе версии локально и примени только конфиг. Если chezmoi попросит подтвердить замену, сначала проверь, что сохранил нужные изменения.
+
+```powershell
+chezmoi status
+chezmoi apply "$HOME\.config\opencode\opencode.jsonc"
+```
+
+### Как передать переменные OpenCode
+
+Для проверки запусти `opencode --standalone` в том же окне, где заданы нужные переменные. Временный сервер унаследует их из PowerShell. После закрытия окна временные значения пропадут.
+
+Для обычного фонового сервера сохрани в его окружении только нужные переменные. Команды ниже пропускают пустые значения. Заверши активные задачи заранее. Изменение окружения останавливает сервис, а следующий запуск OpenCode поднимает его заново. Значения передаются через аргументы локального процесса и сохраняются в настройках сервиса.
+
+```powershell
+if ($env:TOKENROUTER_API_KEY) {
+    opencode service set env TOKENROUTER_API_KEY "$env:TOKENROUTER_API_KEY"
+}
+if ($env:TOKENWAVE_API_KEY) {
+    opencode service set env TOKENWAVE_API_KEY "$env:TOKENWAVE_API_KEY"
+}
+opencode auth list
+opencode
+```
+
+В OpenCode проверь доступность через `/models`. Удалить переменную из настроек сервиса можно командой `opencode service unset env TOKENWAVE_API_KEY`. [Авторизация и окружение сервера](https://opencode.ai/docs/cli/providers/#environment).
 
 ## Восстановление на новом ПК
 
-Установи Git, chezmoi и OpenCode 2. Для клонирования нужен доступ к приватному репозиторию GitHub. В PowerShell на новом ПК выполни команды по очереди.
+Установи Git, chezmoi, OpenCode 2 и при необходимости RTK. Для приватного репозитория нужен доступ к GitHub. На этом компьютере `sourceDir` задан в `~/.config/chezmoi/chezmoi.toml`. На новом можно оставить стандартный путь.
+
+Эти команды предназначены для первого запуска на новом ПК. Проверь список целей и изменения перед применением. Показывай полный diff только для файлов без секретов.
 
 ```powershell
 chezmoi init https://github.com/tamasaya/dotfiles.git
 chezmoi source-path
-chezmoi diff
-chezmoi apply --dry-run --verbose
+chezmoi managed --include files
+chezmoi --no-pager diff
+chezmoi --no-pager apply --dry-run --verbose
 ```
 
-Первая команда скачивает сохранённую на GitHub версию. Вторая показывает, где лежит репозиторий. На этом ПК путь `D:\Tamasya\dotfiles` задан локально через `sourceDir` в `~/.config/chezmoi/chezmoi.toml`. На новом ПК можно оставить стандартный путь.
+Если всё верно, выполни `chezmoi apply`. Затем настрой нужные ключи на этом компьютере и проверь `/models`. На новый ПК попадёт только версия, отправленная на GitHub.
 
-Проверь предлагаемые изменения. Если всё верно, выполни `chezmoi apply`.
+## Изменение настроек
 
-## Подключение TokenRouter
-
-В PowerShell запусти `opencode auth login tokenrouter`. Вставь ключ в запрос OpenCode. Программа сохранит его в локальной базе. Повтори вход на каждом новом ПК. Ключ, базу, журналы и файлы авторизации храни вне Git.
-
-Открой `opencode`, введи `/models` и выбери **DeepSeek V4.1 Flash Free** у провайдера **TokenRouterTest**. Привычный бесплатный DeepSeek от OpenCode остаётся доступен отдельно.
-
-- В OpenCode модель называется `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`.
-- На [TokenRouter](https://www.tokenrouter.com/models/deepseek/deepseek-v4.1-flash-1214-free/) уходит идентификатор `deepseek/deepseek-v4.1-flash-1214-free`.
-- Адрес API — `https://api.tokenrouter.com/v1`. При выборе этой модели содержимое запросов получает TokenRouter.
-
-## Правила для агентов
-
-Корневой [AGENTS.md](AGENTS.md) описывает работу с этим репозиторием. Он остаётся в Git. Общие правила для всех проектов OpenCode редактируй в [common-rules.md](.chezmoitemplates/common-rules.md). [Шаблон OpenCode](dot_config/opencode/AGENTS.md.tmpl) подключает их при развёртывании. Команды ниже позволяют проверить и обновить только правила OpenCode в PowerShell.
+1. Открой папку, которую показывает `chezmoi source-path`. Измени исходники в ней. Общие правила редактируй в [common-rules.md](.chezmoitemplates/common-rules.md).
+2. Проверь `chezmoi status` и `chezmoi --no-pager diff`. Минус показывает удаляемый текст в домашней папке, плюс — новую версию из репозитория с учётом шаблонов.
+3. После проверки выполни `chezmoi apply` и `opencode reload`. Чтобы обновить только конфигурацию OpenCode, используй команды ниже.
 
 ```powershell
-chezmoi --no-pager diff "$HOME\.config\opencode\AGENTS.md"
-chezmoi apply "$HOME\.config\opencode\AGENTS.md"
+chezmoi --no-pager apply --dry-run --verbose "$HOME\.config\opencode\opencode.jsonc"
+chezmoi apply "$HOME\.config\opencode\opencode.jsonc"
+opencode reload
 chezmoi status
 ```
 
-[OpenCode объединяет общие и проектные инструкции](https://opencode.ai/docs/instructions/). В новом проекте его особенности опиши в собственном `AGENTS.md`. Общие правила уже действуют.
-
-[Навыки](https://opencode.ai/docs/skills/) подключаются по задаче. Модель видит описания доступных навыков и может загрузить нужную инструкцию сама. Для явного вызова введи `@имя-навыка` в запросе. В общих правилах агенту поручено один раз сообщать о каждом использованном навыке в рамках задачи.
+Если обычный файл исправлен в домашней папке, сначала проверь его на секреты. `chezmoi add --secrets=error "$HOME\.config\opencode\opencode.jsonc"` скопирует его **в репозиторий**. Для `AGENTS.md` правь шаблон и общие правила. Перед коммитом проверь `git status` и содержимое выбранных файлов. Git commit и push выполняй отдельно.
 
 ## Навыки
 
-Активные навыки лежат в `dot_agents/skills/<имя>/SKILL.md`. Chezmoi разворачивает их в `~/.agents/skills/`. Этот каталог видят OpenCode и другие клиенты.
+На новом ПК из этого репозитория устанавливаются два навыка. OpenCode [определяет идентификатор по имени папки](https://opencode.ai/docs/skills/#ids). Можно описать задачу своими словами или указать навык через `@`.
 
-| Вызов в OpenCode | Задача |
+| Вызов в OpenCode | Назначение |
 | --- | --- |
-| `@create-history` | Опрос, варианты сюжета и `story.md` с таймингом сцен. Начинай проект с него |
-| `@create-character-photo` | Сбор данных о персонаже и промпт листа из трёх ракурсов. На любой вопрос можно ответить «пропуск» |
-| `@scene-pacing` | Переделать тайминг сцен для кинематографичности: паузы, дыхание фраз, `story-cinematic.md` |
-| `@create-video-kling-4.5` | Один полный видеопромпт (3–45 сек) со звуком, поведением персонажей и таймингом |
+| [`@create-character-photo`](dot_agents/skills/create-character-photo/SKILL.md) | Собирает описание героя и готовит текст для листа персонажа в трёх ракурсах. [Примеры](dot_agents/skills/create-character-photo/references/examples/) |
+| [`@create-video-kling-4.5`](dot_agents/skills/create-video-kling-4.5/SKILL.md) | Готовит промпт для Kling 4.5. В комплекте [справочники](dot_agents/skills/create-video-kling-4.5/references/), [примеры](dot_agents/skills/create-video-kling-4.5/assets/) и [проверка промпта на Python 3](dot_agents/skills/create-video-kling-4.5/scripts/check_prompt.py) |
 
-Каждый навык работает отдельно и не требует запуска предыдущего. Порядок для проекта: `create-history` → (опционально `scene-pacing`) → `create-character-photo` для нужных персонажей и локаций → `create-video-kling-4.5`.
-
-Видео нагенерируют в Wixio по промптам из `create-character-photo` и `create-video-kling-4.5`. Локальных картинок и папки `references/` в проекте больше нет. Результаты и промпты ведутся по `story.md` и файлам проекта.
-
-Эталонные промпты навыка персонажа лежат в `references/examples/`. Навык готовит только текст и ничего не отправляет на генерацию.
-
-### Кэш навыков
-
-Дополнительные навыки хранятся в `cache/skills/`. Chezmoi эту папку не разворачивает: она указана в `.chezmoiignore`. Список и источники описаны в [cache/README.md](cache/README.md). 
-
-Три навыка встроены в `create-video-kling-4.5` как подмодули:
-- `@tig-acting-task` — актёрская задача для персонажей (из `cache/skills/`).
-- `@sound-design-foley` — звуковой дизайн и шумы (из `cache/skills/`).
-- `@performance-direction` — мимика, жесты, мимолётные реакции (из `cache/skills/`).
-
-Они вызываются из видеопромпта по мере необходимости и не требуют отдельной активации. Остальные навыки в кэше доступны по запросу, но не включены в основной пайплайн.
-
-Чтобы добавить новый навык, положи его папку с файлом `SKILL.md` в `dot_agents/skills/` и примени изменения.
+В `cache/skills/` хранятся ещё восемь навыков. Их наличие в архиве не подключает их к Kling. Для активации перенеси нужную папку в `dot_agents/skills/`, проверь изменения и примени их. Повторный `chezmoi add` для исходника не нужен. При переносе обратно в архив старая копия в `~/.agents/skills/` может сохраниться, поэтому список на конкретном ПК иногда длиннее.
 
 ```powershell
 chezmoi --no-pager diff "$HOME\.agents\skills"
@@ -85,18 +257,10 @@ chezmoi apply "$HOME\.agents\skills"
 opencode reload
 ```
 
-## Экономия контекста
+## RTK
 
-В репозитории сохранён [плагин RTK 1.3.0](https://github.com/rtk-ai/rtk/blob/v1.3.0/hooks/opencode/rtk.ts) с [лицензией Apache 2.0](dot_config/opencode/plugins/rtk.LICENSE.txt). На новом ПК установи RTK командой `winget install rtk-ai.rtk` и открой новый терминал. После применения настроек перезапусти OpenCode. Повторная установка хука через `rtk init` не нужна.
+[Плагин RTK 1.3.0](https://github.com/rtk-ai/rtk/blob/v1.3.0/hooks/opencode/README.md) сокращает вывод поддерживаемых команд терминала. Для установки утилиты на новом ПК выполни `winget install rtk-ai.rtk`, открой новый терминал и перезапусти OpenCode. Плагин уже входит в репозиторий.
 
-RTK сокращает вывод поддерживаемых команд терминала. Он не меняет размер контекста модели. Для проверки попроси агента выполнить `git status`, затем посмотри оценку через `rtk gain --project` в этом репозитории. Общая статистика `rtk gain` включает и другие клиенты. Чтобы увидеть полный вывод команды, используй `rtk bypass git status`.
+Попроси OpenCode выполнить `git status` в проекте, затем запусти в той же папке `rtk gain --project`. Общая статистика доступна через `rtk gain`. Переписка, встроенное чтение файлов и загрузка навыков сами по себе статистику RTK не пополняют. Для полного вывода команды используй `rtk bypass git status`.
 
-Для совместимости с RTK в `opencode.jsonc` используй обычный JSON без завершающих запятых. Чтобы на время отключить перехват, запусти отдельный экземпляр командой `$env:RTK_DISABLED='1'; opencode --standalone` в новом окне PowerShell и закрой это окно после проверки.
-
-## Изменение настроек
-
-1. Открой `dot_config/opencode/opencode.jsonc` в репозитории. Измени настройки и сохрани файл без ключей.
-2. Выполни `chezmoi diff`. Если изменения ожидаемые, запусти `chezmoi apply` и `opencode reload`.
-3. В папке репозитория проверь `git status` и содержимое файлов перед коммитом. Чтобы версия стала доступна на другом ПК, сделай коммит и отправь его на GitHub.
-
-Если редактировал рабочий файл в домашней папке, сначала проверь его на секреты. Команда `chezmoi add --secrets=error "$HOME\.config\opencode\opencode.jsonc"` обновит его копию в репозитории. Просмотр изменений перед коммитом всё равно нужен.
+Для совместимости с RTK сохраняй `opencode.jsonc` в формате JSON без комментариев и завершающих запятых.
