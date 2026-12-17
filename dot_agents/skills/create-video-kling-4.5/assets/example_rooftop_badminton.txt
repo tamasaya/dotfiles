@@ -1,0 +1,30 @@
+STYLE: risograph-print 2D anime: two spot inks, fluorescent pink and teal, printed in slightly misregistered layers with halftone dots, deep navy where the inks overprint, off-white paper grain, thin wobbly ink outlines, flat fills, no gradients, no 3D. Animated on twos and threes, bursts on ones. Extreme fisheye foreshortening, smear frames, squash and stretch, 2-frame pink-and-teal negative impact frames. 16:9. No text, no logos.
+CHARACTERS: exactly two players. A — small wiry girl about 15, choppy black bob held back by a teal hair clip, oversized pink T-shirt, navy shorts, white sneakers with one untied lace. B — tall calm boy about 16, shaved head, teal tank top, long navy shorts, a white sweatband on his left wrist.
+LOCATION: a flat concrete rooftop at golden hour, a chalk-drawn court, a sagging net tied between a water tank and a pole, laundry lines with white sheets flapping on both sides, the city's roofs below. Gusts of wind come in from the left.
+GEOGRAPHY LOCK: A always screen-left, hitting left to right; B screen-right. Never cross the net axis.
+
+PART 1 (0-15s) — the serve
+0-3s   Locked low-angle medium close-up, wide lens close to A: she bounces the shuttle on her racket strings, once, twice; eyes hidden under her fringe; a laundry sheet billows behind her. Almost still.
+3-4s   Extreme close-up of her eye, the shuttle reflected in the pupil; 2-frame pink negative flash.
+4-5s   Top-down fisheye: the chalk court bending at the edges, two tiny figures, the net a thin line, sheets flapping like sails.
+5-7s   POV above A's hand: the shuttle drops toward the lens until the white feathers fill the frame.
+7-9s   Fisheye at court level: a giant sneaker in the foreground, the untied lace whipping; her racket arm one long pink brush-stroke smear across the sky.
+9-10s  Black frame, white ink splash impact. The shuttle leaves as a stretched white comet with scribble lines.
+10-15s Locked flat side profile, long lens, net centred on the left third: three fast exchanges, the shuttle's path drawn as teal arc trails; a gust bends the third arc sideways and B reaches it at full stretch.
+
+PART 2 (15-30s) — the rally
+15-17s B's side, low 3/4 upshot: calm face, a backhand flick, the sweatband passing the lens.
+17-19s A sprints along the back line, body stretched into a horizontal smear; extreme close-up of the strings bulging around the shuttle like a net catching a bird.
+19-23s Tumbling fisheye at roof level: A dives, skids on the concrete, chalk dust sprays over the lens, the camera rolls upside down (sky below, roof above), her racket flicks the shuttle up from a centimetre above the ground.
+23-26s Locked top-down: both players as dots running opposite diagonals, the teal trail crossing the net again and again, a laundry sheet tearing free and flying across the court.
+26-28s Ground-level side shot: the shuttle lands on the line, the feathers crush flat, halftone ripples spread across the concrete like water, it springs back up.
+28-30s Close-up of A, gritted teeth, sweat drops, hatched shadow over her eyes; her racket swings into the lens until the strings are a grid across the frame.
+
+PART 3 (30-45s) — the point
+30-33s From the roof behind B, wide lens: his huge bent knee in the foreground, he leaps for a smash against the setting sun, the shuttle rocketing down toward the camera.
+33-37s Low fisheye orbiting under A as she backpedals, plants and jumps; the sheets and the city bend around her.
+37-39s Rough sketchy close-up of her shouting face, lines breaking apart; arm smear with radial speed lines; 2-frame teal negative impact, racket and shuttle as one white shape.
+39-41s The shuttle alone on a pink field with speed lines; then net-level, long lens: a gust catches it, it clips the net tape, hangs for a beat and drops on B's side. Silence.
+41-44s Locked extreme wide from high above: the rooftop tiny among a thousand roofs, B frozen at the net, A on her knees with both arms up, a torn sheet drifting away over the city.
+44-45s Upside-down close-up of A lying on the concrete, chalk on her cheek, breathing hard, small smile.
+AUDIO: no music, no dialogue. Racket thwacks, shuttle swishes, flapping sheets, gusting wind, sneaker squeaks, distant city traffic, pigeons, one long silence before the last drop.

@@ -1,162 +1,89 @@
 ---
-name: create-video-cling-4.5
-description: Написать полный видеопромпт для Kling 4.5 (3–45 сек одним клипом) со всеми деталями поведения персонажей, звуков, движений. Встроенные подскиллы для актёрской игры, звукового дизайна и мимики.
-license: MIT
+name: kling45-anime-prompts
+description: Write director-grade prompts for Kling 4.5 on Higgsfield: anime fights, sports anime, transformations and manga-to-anime, in unusual hand-made styles with aggressive camera work, timed shot lists, native sound and music that lands on the cuts. Default output is a text-to-video prompt; it can also deliver a start-frame prompt, a start + end frame pair, a transformation scene, or the full manga-panel route (per manga page: a Nano Banana 3 manga page prompt plus ONE Kling prompt). Use whenever someone asks for a Kling 4.5 / Kling prompt, an AI anime fight, a sports anime clip, a transformation scene, a manga page turned into anime, a Soul Cinema or Nano Banana start frame for Kling, a 480p draft plan, or a fix for a broken Kling take — even if they only say "make me an anime scene".
 ---
 
-# Создание видео Kling 4.5
+# Kling 4.5 anime prompts
 
-Навык создаёт один полный промпт для видео. Видео генерируется **одним клипом**, не по сценам. Всё описывается в деталях: поведение персонажей, звуки, движения, камера.
+Kling 4.5 makes one clip of **3 to 45 seconds** (any whole number) with **native sound and music**, from **text only**, **a start frame**, or **a start frame + an end frame**. It takes **no reference images and no reference video**, so a character only stays consistent through the frames you give it or through a precise text description repeated in every shot. It follows long prompts with 20+ timed shots very well. Its strongest area is hand-drawn animation: fight choreography, smear frames, impact frames, hard cuts, style range. Realistic skin and CG textures are its weak side.
 
-**Длительность:** минимум 3 секунды, максимум 45 секунд. Рекомендуется 15–25 секунд для сбалансированного результата. Точная длительность задаётся в `story.md` или `story-cinematic.md` (из `@scene-pacing`).
+This skill turns an idea into a prompt that uses all of that. Read the reference files when you need detail; this file is the map.
 
-## Перед началом
+| File | Read it when |
+|---|---|
+| `references/structures.md` | **choosing the prompt shape**: full blocks, compact parts, manga two-step, numbered-shot cinematic prose (6–15 s showcases, the 10 s duel anatomy, single-action showcase), compact timeline (acting/comedy), first-person POV; and how each works with a start frame |
+| `references/prompt-blocks.md` | writing any prompt: every block, what goes in it, how long, the optional FILM LOOK block |
+| `references/camera.md` | choosing angles, lenses, moves, speed ramps, impact frames |
+| `references/styles.md` | picking or describing an art style (materials + motion) |
+| `references/fights.md` | any fight: gimmicks, environment-as-weapon, escalation, unstable ground |
+| `references/sports.md` | sports and games (racket sports, table games, races, kites) |
+| `references/transformation.md` | a character or world changing form in stages |
+| `references/frames.md` | start frame, start + end frame, Soul Cinema / Nano Banana 3 image prompts |
+| `references/manga.md` | the manga-panel route, end to end |
+| `references/iterate-and-fix.md` | drafting at 480p, upscaling, reviewing takes, fixing sloppy frames |
+| `assets/example_*.txt` | you want a finished prompt to model the voice and density on: train-roof fight (full blocks), badminton (compact parts), transformation, manga dragon (two-step), 10 s duel (numbered prose), 6 s locker POV |
+| `scripts/check_prompt.py` | before handing over any Kling prompt |
 
-Нужен файл истории (лучше `story-cinematic.md` из `@scene-pacing`, но подойдёт и `story.md`).
+## Modes
 
-Уточни у пользователя:
-1. Есть ли в видео диалоги? (да/нет)
-2. Нужен ли звуковой дизайн? (тишина / шумы и атмосфера / музыка)
-3. Насколько подробно описывать движения персонажей? (базовое / детальное)
+Ask which mode the user wants **only if it is not obvious**; otherwise use the default.
 
-## Шаг 1. Выбор режима звука
+| Mode | Delivers | When |
+|---|---|---|
+| **1. Text to video** (default) | One Kling 4.5 prompt | Most ideas. Fastest. |
+| **2. Start frame** | Image prompt for the first frame (Soul Cinema or Nano Banana 3) + Kling prompt whose FIRST FRAME block matches it | The user wants a locked look, own characters, or a thumbnail-grade opening |
+| **3. Start + end frame** | Start image prompt + end image prompt (made as an edit of the start) + Kling prompt that travels between them | A planned camera move or a precise final pose; short clips (3–10 s) and continuous moves |
+| **4. Transformation** | Kling prompt staged in 3–5 changes, with an anchor detail and a sound per stage (optionally a start frame) | A character turns into something, or the world changes form on the beat |
+| **5. Manga panels → anime** | Per manga page, exactly two prompts: **Step 1** a Nano Banana 3 prompt for one black-and-white 16:9 page of three tall vertical panels (the key moments), and **Step 2** one Kling 4.5 prompt (DURATION / STYLE / SOUND / CHARACTERS / SETTING / timed beats with Sound lines / DIALOGUE in Japanese) that animates the whole page. 3 pages = 3 Kling prompts. Layout in `references/manga.md`, example in `assets/example_manga_dragon.txt` | The user wants the "manga page becomes anime" workflow |
 
-Спроси пользователя:
+Mention the matching **480p draft → 1080p** plan in every delivery (see `iterate-and-fix.md`).
 
-> Как будет звучать видео?
-> 
-> A. Молчаливое (только видео, без звука).
-> B. С диалогами (голоса персонажей, минимум шумов).
-> C. Звуковой дизайн (шумы, атмосфера, реакции на действие).
-> D. Комбинация (диалоги + шумы + атмосфера).
+## Workflow
 
-## Шаг 2. Описание поведения персонажей (если нужно деталей)
+1. **Intake (keep it short).** Get: the idea in one or two sentences, the mode, the length (default 30 s for fights, 45 s for sports in three parts, 15–20 s for a single transformation), the style if they have one, and the spoken language (default: a single short Japanese line, or no dialogue). If they give only an idea, choose everything else yourself and say what you chose.
+2. **Find the engine of the scene** before writing a word:
+   - a **small, specific place** whose props the action will use, break or push off from;
+   - **one gimmick** that drives every beat (a countdown, a light rule, an unstable floor, an element clash, a wind gust, a power that hits a beat early);
+   - **a diegetic music source** that can land on the cuts (a chime, a drum, a horn, a drone that drops a step each time something dies);
+   - **a silent beat of 2–3 s** just before the climax;
+   - **an ending**: a held wide or a close-up, often a dry one-line punchline.
+3. **Pick a structure** from `structures.md` (long story → full blocks; 6–15 s showcase → numbered-shot prose; acting/comedy → compact timeline; viewer as character → POV; manga → two-step), **a style** from `styles.md` (or build one from materials + motion) and **a camera grammar** from `camera.md`. Vary them between prompts in the same project.
+4. **Write** in the chosen structure (full blocks follow `prompt-blocks.md`). Every shot has a time range, a physical camera position, one clear action, and a visible result.
+5. **Check** with `python3 scripts/check_prompt.py prompt.txt --seconds N`: zero ERRORs; read every WARN.
+6. **Deliver** (format below).
 
-Если пользователь выбрал режим звука С или Д:
+## Manga rule (never break)
 
-Загрузи подскилл `@tig-acting-task`:
-- Для каждого персонажа определи сцену, мотив, цель, препятствие, тактику.
-- Результат: ACTING TASK блок.
+**One manga page = one Kling prompt.** Never split a page into per-panel or per-shot Kling prompts. Each page's Kling prompt animates the whole page, with the panels' key moments as beats in its timeline, up to 45 s. Use the two-step layout in `references/manga.md` exactly. The number of Kling prompts always equals the number of pages.
 
-Пример:
-```
-ACTING TASK — Девочка (she is fully invested; the work happens in her eyes):
-SCENE DIRECTION (shared): stay calm, don't show fear, listen.
-MOTIVE (her fuel): protect the puppy, understand what's happening.
-GOAL: hear the entire message without screaming.
-OBSTACLE: terror, confusion, the impossible happening.
-TACTIC: eyes locked on the dark space under the bed, hunting for movement,
-registering every sound. After each phrase, she breathes shallow, decides whether to run.
-Moment to moment:
-— [0:00–0:02] Whisper from under bed — she listens, eyes widen slightly.
-— [0:02–0:03] Silence — she holds breath, processing.
-```
+## Core laws
 
-## Шаг 3. Описание движений и мимики
+Each law names the defect it prevents.
 
-Загрузи подскилл `@performance-direction`:
-- Уточни для каждой сцены: где смотрят персонажи, как дышат, какая поза, что руки/тело делают.
-- Результат: таблица действий с таймингом.
+1. **A complete structure, every time.** Full blocks in order (SCENE CONTEXT … POSITIVE CONSTRAINTS), or one of the other shapes in `structures.md` with all its parts: compact parts, manga two-step, numbered-shot prose, compact timeline or POV. *Prevents: the model skipping choreography or inventing the look.*
+2. **Exact counts and exact looks.** "Exactly two characters". Each character: age, build, hair (colour + cut), every garment with colour, one signature accessory. Repeat the name, never "the man". *Prevents: extras appearing, outfits drifting.*
+3. **Geography lock.** State who is screen-left and screen-right and which way each faces or attacks; repeat it at every reverse angle. *Prevents: fighters swapping sides, broken screen direction.*
+4. **Timestamps cover the whole clip with no gaps** and end exactly at the requested length. One clear action per time range; bursts of micro-shots are listed with semicolons. *Prevents: lost beats, rushed endings.*
+5. **The place fights too.** Every location prop named in LOCATION MAP is used at least once in SHOTS. *Prevents: generic empty-arena fights.*
+6. **The camera is a physical place with a move** ("on the tiles at 0.2 m", "pressed into the rear corner", "skimming 20 cm above the snow"), never a carrier (drone, crane). Alternate height and distance between shots. *Prevents: flat TV coverage.*
+7. **Impact frames by colour**, one to three at the biggest hits only ("white screen with two black silhouettes"; "orange screen, black silhouettes"; "white negative"). Impact frames are the one moment the camera holds perfectly still. *Prevents: every hit looking the same.*
+8. **Silence before the climax.** Name "total silence" with its time range in both SHOTS and AUDIO. *Prevents: no dynamics in the second half.*
+9. **Escalate.** Each third of the clip is bigger, closer or faster than the last; the climax lands in the final 20–30 %. *Prevents: flat middles.*
+10. **Music from the world, decided once.** Either one diegetic source used as the score, or a named genre with tempo, or "no music". Tie key sounds to time ranges. *Prevents: random score, sound missing the cuts.*
+11. **Style = materials + motion,** never a studio, show or artist name. *Prevents: IP problems and ignored shorthand.*
+12. **Positive phrasing.** Say what is there ("All signs show abstract colour blocks and simple pictograms") instead of what is not. One closing line may list "no text, no subtitles, no logos". *Prevents: the model drawing what you forbade.*
+13. **Blood and damage are stylised and persistent:** glossy ink-black liquid with a thin white highlight, or bloodless; damage stays. *Prevents: moderation blocks and continuity resets.*
+14. **Asymmetric frames:** subject on a third, action on a diagonal, a blurred foreground object for depth. *Prevents: centred "AI" composition.*
+15. **No names of real people, brands, films, studios, games or existing characters** — and no trademarked props ("lightsaber" → "plasma sword"). *Prevents: IP strikes and moderation.*
 
-Пример:
-```
-| Время | Персонаж | Действие | Мимика | Поза | Взгляд |
-|-------|----------|----------|--------|------|--------|
-| 0:00–0:01 | Девочка | Спит | Нейтральная | На боку | Закрыты |
-| 0:01–0:02 | Девочка | Слушает | Внимание, тревога | Статична | На звук |
-| 0:02–0:03 | Девочка | Дыхание | Задерживает дыхание | Напряженная | Поиск |
-```
+## Delivery format
 
-## Шаг 4. Звуковой дизайн (если режим С или Д)
+Deliver in this order, each in its own fenced block so it can be copied in one click:
 
-Загрузи подскилл `@sound-design-foley`:
-- Описать: что звучит в каждый момент, откуда источник, какой материал, дистанция, направление.
-- Результат: таблица звуков по времени.
+1. **Settings line**: model Kling 4.5 · input (text / start frame / start + end) · duration N s · 16:9 · Draft 480p first.
+2. **Image prompt(s)**, if the mode needs them (start frame, end frame, sheets, keyframes), with the model to use.
+3. **The Kling prompt.**
+4. **What to watch for in the drafts** (3–5 bullets: the hits, the anchor detail, the side lock, the ending).
+5. **One-line fix plan** if a known risk applies (fast hands, small text, crowds).
 
-Пример:
-```
-| Время | Источник | Звук | Материал | Дистанция | Синхронизация |
-|-------|----------|------|----------|-----------|---------------|
-| 0:00–0:01 | Девочка | Дыхание спящей | Воздух, мягко | Крупный план | Микрофон на лице |
-| 0:01–0:03 | Монстр | Шепот человеческий | Голос с дребезжащим тоном | Из-под кровати | После дыхания |
-| 0:03–0:04 | Комната | Молчание | Комнатная акустика | Нейтральная | На паузу |
-```
-
-## Шаг 5. Голоса и диалоги (если есть)
-
-Если режим B или D:
-
-Для каждой фразы уточни:
-- Кто говорит (персонаж).
-- Время (когда звучит).
-- Текст (или смысл, если фраза будет озвучена отдельно).
-- Интонация (шепот, нормально, громко, взволнованно).
-- Пауза (когда персонаж делает вдох, молчит, думает).
-
-Пример:
-```
-— [0:01–0:03] Голос (монстр, из-под кровати, шепот, медленно): "Только не кричи…"
-  (пауза 0.5 сек, монстр дышит)
-— [0:03–0:05] Голос продолжает: "…Я здесь…"
-  (пауза 0.5 сек)
-— [0:05–0:08] Голос задаёт вопрос (тревожный, слегка: "А кто тогда спит с тобой?"
-  (девочка не отвечает, открывает глаза)
-```
-
-## Шаг 6. Собрать полный промпт
-
-Напиши видеопромпт, составленный из:
-
-1. **Начало:** формат (9:16, Cling 4.5, 10–20 сек), стиль (аниме, японская кинематография, зрелый seinen).
-
-2. **Описание всех персонажей и их поведения** (из `@tig-acting-task`, если применимо):
-   - Кто они, где находятся в начале видео.
-   - Мотивы и цели (не типичные, а глубокие).
-   - Как они движутся и что ищут глазами.
-
-3. **Описание движений, жестов, мимики** (из `@performance-direction`, если применимо):
-   - Где смотрят персонажи в каждый момент.
-   - Как дышат, какие жесты, какая поза.
-   - Переходы между состояниями (спит → слушает → понимает → реагирует).
-
-4. **Описание звука** (из `@sound-design-foley`, если применимо):
-   - Что звучит в начале, середине, конце.
-   - Источники, материалы, дистанции.
-   - Переходы между тишиной и звуком.
-
-5. **Диалоги и голоса** (если есть):
-   - Текст (или озвучивается отдельно).
-   - Интонация, пауза, дыхание.
-   - Молчание и реакция слушателей.
-
-6. **Описание камеры:**
-   - Начало: какой кадр, какой план.
-   - Движение (если есть): панорама, наезд, отъезд, статик.
-   - Конец: последний кадр, на чём фокус внимания.
-
-7. **Конец промпта — требования и запреты:**
-   - Сохранить дизайны персонажей и локаций ровно как описаны.
-   - Нет лишних персонажей.
-   - Нет читаемого текста (кроме диалога).
-   - Нет артефактов, странных движений.
-   - Движения должны быть естественны, не рваны.
-
-## Шаг 7. Финальная проверка промпта
-
-Перед выдачей убедись:
-- ✓ Все персонажи описаны с поведением.
-- ✓ Все звуки мотивированы.
-- ✓ Тайминг фраз совпадает с длительностью видео.
-- ✓ Камера имеет логику движения.
-- ✓ Нет противоречий между звуком и видео.
-- ✓ Молчание и паузы описаны (не просто пусто).
-- ✓ Концовка видео указана ясно (что видит зритель в последний момент).
-
-## Результат
-
-Выдай:
-1. Полный готовый промпт (копируется и идёт прямо в Cling 4.5).
-2. Краткую сводку: персонажи, звук, длительность, режим.
-3. Советы, если знаешь, как Cling 4.5 обрабатывает видео (например, максимум 5 ключевых персонажей).
-
-На генерацию ничего не отправляй.
+Keep commentary short; the prompts are the product.

@@ -1,0 +1,43 @@
+SCENE CONTEXT
+20-second hand-drawn 2D anime transformation in a lantern festival alley at night. A shy mask-maker turns into a towering fire spirit in four stages, each stage landing on a temple bell. Exactly three characters: AOI (who becomes the SPIRIT) and two THUGS. Tone: eerie, then triumphant, then funny.
+
+CHARACTERS
+AOI: woman about 20, small, black hair in a low bun with a wooden hairpin, a paint-stained indigo work kimono with rolled sleeves, straw sandals, a cracked white fox mask pushed up on her head. SPIRIT: AOI transformed, 4 m tall, a body of slow orange flame with black ink outlines, nine flame tails, golden eyes, the same cracked white fox mask now covering her face. THUGS: two broad men in grey jackets and dark trousers.
+
+LOCATION MAP
+A narrow stone alley 3 m wide between wooden workshops, red paper lanterns strung overhead, a row of carved wooden pillars along the left wall, finished masks hanging on the right wall, a temple roof and its bell tower at the far end.
+
+FIRST FRAME
+COMPOSITION: the message is that the change starts in the mask. Macro at 47°, tilted. AOI's hand on the right third reaches up to the cracked fox mask on her head; the crack glows orange; the two THUGS are small dark shapes in the lantern haze on the upper left. Lit pocket: the glowing crack. Contrast pair: small vs big.
+
+OPTICS
+Macro at 47°. Alley shots at 84°. Upshots of the SPIRIT at 107°.
+
+CAMERA LIFE
+Mostly locked painted frames; one continuous orbit for the transformation; a single whip pan at the reveal. The camera holds perfectly still on the silence beat.
+
+SHOTS
+0:00–0:02 Camera macro on the mask. AOI's fingers touch it; the crack splits wider with a bright orange line.
+0:02–0:04 Camera low in the alley at 84°. The THUGS step forward on the left third; AOI backs against a pillar on the right third and pulls the mask down over her face.
+0:04–0:13 One continuous orbit at chest height, circling outside the row of wooden pillars so each pillar sweeps across the foreground as a black wipe. After the first wipe her sleeves burn away into ribbons of flame. After the second her bun bursts open into flaming hair and three tails flick out. After the third she rises to 2 m, nine tails fanning out behind her. After the fourth the SPIRIT stands 4 m tall, lanterns swinging around her, the cracked fox mask on her face.
+0:13–0:15 Camera macro on one golden eye behind the mask, held still, total silence; two tiny THUGS reflected in it.
+0:15–0:18 Camera low behind a THUG's shoulder, upshot at 107°. The SPIRIT exhales; a ring of warm wind blows every lantern in the alley straight back and the THUGS tumble away down the alley.
+0:18–0:20 Camera at ground level, wide, held still. The flame collapses in a puff of smoke, leaving AOI on the stones with the mask on her face and singed sleeves. She pushes the mask up and says in Japanese:「また作り直しだ。」
+
+PHYSICS
+Flame has mass: it rolls upward and curls, heat shimmers the air, lantern paper glows brighter as the flame passes, ash drifts. Cloth burns along its seams into ribbons. The mask never burns.
+
+LIGHTING
+Lock: warm red lantern light overhead, the cold blue of night beyond the alley; from the second stage the SPIRIT is the brightest source, painting the walls orange.
+
+AUDIO
+The only music is the temple bell: one deep strike on every pillar wipe, total silence at 0:13–0:15, then a roar of wind and flame, then a single small bell.
+
+STYLE
+Hand-drawn 2D anime with clean confident line art, cel shading in two tones and painted backgrounds with real depth. Flame drawn as hand-animated shapes with black ink outlines. Animated on twos at 12 drawings per second, bursts on ones.
+
+QUALITY
+Crisp lines, stable faces, hair and outfits from the first frame to the last, clean hands with five fingers, consistent colours, consistent screen direction.
+
+POSITIVE CONSTRAINTS
+Every frame is asymmetric: the subject sits on a third, the action line runs on a diagonal, and a blurred foreground object gives depth in every shot outside macro range. The cracked white fox mask stays the same in every stage. All signs and lantern labels show abstract colour blocks and simple pictograms. Every spoken line is in Japanese. Shots are joined by hard cuts unless a move is described as continuous. No text, no subtitles, no logos.

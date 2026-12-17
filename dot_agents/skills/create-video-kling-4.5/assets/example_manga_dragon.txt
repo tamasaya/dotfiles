@@ -1,0 +1,77 @@
+Last Stand in the Snow
+45-second dragon fight: from manga panel to full anime fight with sound and Japanese dialogue.
+
+========================================
+Step 1 · Generate the manga panel in Nano Banana 3.
+========================================
+
+A single black-and-white manga page in landscape 16:9 format, divided into three tall vertical panels side by side, separated by clean white gutters with thin black borders.
+
+Style: dark fantasy battle manga, raw scratchy inking, rough dry-brush strokes, heavy black shadows, dense screentone, blizzard snow drawn as white flecks over dark tone, dramatic speed lines and jagged impact bursts, overwhelming sense of scale and exhaustion. No color, pure black ink on white paper.
+
+Characters (consistent across all panels):
+- THE ADVENTURER: a man about 30, lean and battered, shaggy dark hair matted with frost, a deep cut across his forehead, his left eye swollen shut, a torn dark travelling cloak with a ragged fur collar, a dented light steel breastplate over a quilted padded jacket, leather bracers, his left arm hanging limp and bound against his body with a strip of cloak, gripping in his right hand a long sword whose tip is snapped off.
+- THE DRAGON: a colossal pale bone-white dragon, many times taller than a house, with jagged crystal spikes along its spine and jaw, huge torn wings, long curved horns, narrow slit-pupil eyes, and one cracked scale at the base of its throat.
+
+Setting: a high mountain pass in a raging blizzard, deep snow, broken frozen pine trees, ice spikes jutting from the ground, the snow churned and scarred by the fight.
+
+PANEL 1 (left): Low-angle wide shot looking up. The dragon fills the panel, wings spread across the storm, head lowered toward the viewer, frozen breath curling from its jaws. At the bottom, the adventurer kneels tiny in the deep snow, sword planted in front of him to hold himself up, limp arm hanging, cloak torn and whipping, radial speed lines converging on the dragon's head.
+
+PANEL 2 (center): Extreme close-up, face to face, almost touching. On one side, the dragon's enormous eye with its narrow slit pupil, crystal scales framing it. On the other side, the adventurer's face in profile, his one open eye sharp and steady, frost on his eyelashes, a thin trail of breath steam between them. Everything else frozen and silent, heavy black background.
+
+PANEL 3 (right): Dynamic low shot of the finishing blow from beneath the dragon's jaw. The adventurer drives the broken sword straight up into the cracked scale at the base of the dragon's throat, his whole body twisted into the thrust, feet sunk in the snow. A massive jagged impact burst explodes from the blade, and a giant shockwave blasts out of the dragon's back, blowing a long straight path through the blizzard and the snow behind it. The dragon's head is thrown back, crystal spikes shattering.
+
+No text, no speech bubbles, no sound effect lettering, no watermark.
+
+========================================
+Step 2 · Generate the 45-second video in Kling 4.5.
+========================================
+
+DURATION: 45 seconds. One continuous high-speed anime fight, no cuts to black. The video starts at full speed in the middle of the fight with the adventurer already wounded and losing, no intro, no standoff, no slow motion at the start.
+
+STYLE: 2D hand-drawn Japanese TV anime action sequence with high-end, extremely fluid animation focused on a desperate sword fight against a giant monster. Bold smear frames, black-and-white flash frames on every clean hit, snow, ice and shattered crystal flying in sharp geometric chunks, wild free-moving camera, thick rough dynamic linework. Harsh blizzard lighting: a dark grey-blue sky, swirling white snow, cold blue shadows. The adventurer's power is a faint warm gold and the dragon's is a bright icy blue-white. Never a single-color image. Speed ramps into slow motion only at the moments specified below. His wounds show as dark ink-black stains on torn cloth, with no red blood anywhere; the dragon bleeds only glowing blue fluid. Animated on twos, with bursts on ones for every clash. No text and no logos on screen.
+
+SOUND: raw, heavy anime sound design. Ragged breathing and grunts, boots crunching and sliding in deep snow, steel ringing and scraping on crystal scales, the dragon's deep earth-shaking roars, a freezing breath that hisses and cracks the air, ice spikes erupting, howling blizzard wind, sudden drops to total silence before the biggest hits. No music.
+
+CHARACTERS:
+- THE ADVENTURER: a man about 30, lean and battered, shaggy dark-brown hair matted with frost, a deep cut across his forehead, his left eye swollen shut, a torn dark forest-green travelling cloak with a ragged grey fur collar, a dented steel breastplate over a quilted grey padded jacket, brown leather bracers, his left arm hanging limp and bound against his body with a strip of cloak, gripping in his right hand a long steel sword whose tip is snapped off. He fights one-handed, stumbling, using the snow, slopes and broken trees to survive. His body never glows; a faint warm gold light flares only along the blade's edge at the exact moment it strikes, throwing gold sparks. Exhausted, desperate, refusing to stay down. Voice: hoarse, breathless Japanese male voice.
+- THE DRAGON: a colossal pale bone-white dragon, many times taller than a house, with jagged icy blue crystal spikes along its spine and jaw, huge torn grey wings, long curved horns, narrow glowing blue slit-pupil eyes, and one cracked scale at the base of its throat that glows faintly when it breathes. It attacks with its tail, claws and a breath of blue-white freezing fire that turns everything it touches into ice spikes. Voice: deep, slow, echoing Japanese voice.
+
+SETTING: a high mountain pass in a raging blizzard, empty of people, deep snow, broken frozen pine trees, a steep slope down one side, the snow torn up by the fight and spreading fields of jagged ice spikes wherever the breath hits.
+
+0–5s: Cold open at full speed: the dragon's tail sweeps through the blizzard and smashes the adventurer across the snow. Tracking shot low beside him as he tumbles, skids on his back, rolls, and drags himself up with the broken sword planted in the snow, panting steam.
+Sound: a huge tail whoosh, a body slamming into snow, ragged gasping.
+
+5–10s: Fast side tracking shot, shaky handheld, full speed. The dragon breathes blue-white freezing fire; the adventurer sprints low through deep snow as a wave of ice spikes erupts right behind his heels, and dives behind a frozen boulder that freezes over and shatters around him.
+Sound: a hissing, cracking roar of frost, spikes bursting up in a chain, ice shattering.
+
+10–15s: He charges and swings one-handed at the dragon's foreleg. Rapid alternating close-ups: the blade glances off the white scales in a shower of gold sparks, the dragon's claw rakes past, he blocks and is hurled down the slope, crashing through a broken pine. A black-and-white impact frame. In the flash of gold sparks, the cracked scale at the dragon's throat glints for a split second.
+Sound: steel screeching on crystal, a heavy block, wood splintering, a body tumbling through snow.
+
+15–21s: Slow push-in. The adventurer kneels in the deep snow, sword planted, limp arm hanging, his breath steaming. Low-angle wide looking up: the dragon fills the frame, wings spread across the storm, head lowering toward him, frozen breath curling from its jaws.
+Sound: howling wind, his heartbeat pounding, the dragon's slow, rumbling breath.
+
+21–28s: The dragon stomps down; he rolls aside at the last moment. Long continuous FPV chase as he scrambles up the slope through the blizzard: claws crash into the snow behind him, ice spikes burst up on every side, he runs up a fallen pine and leaps onto the dragon's wing, grabbing a spine spike, before the dragon twists and flings him off into the snow. Wide shots show how tiny he is against the dragon.
+Sound: earth-shaking stomps, crashing snow, ice spikes cracking, the dragon's roar, roaring wind.
+
+28–32s: Extreme slow motion as he falls on his back in the snow, the sword spinning away and sinking upright in the snow a few metres off. Total silence. He crawls toward it one-handed, fingers clawing through the snow, and closes his hand around the grip.
+Sound: total silence, then a single slow heartbeat and his hand gripping the hilt.
+
+32–36s: The dragon rears up to its full height, its throat glowing brighter and brighter blue-white as it gathers a gigantic breath, the cracked scale at its throat shining like a target. Low-angle push-in as the adventurer gets to his feet in front of it, swaying, sword raised.
+Sound: a deep rising growl, the hum of the gathering breath, wind tearing at his cloak.
+
+36–39s: The dragon unleashes the freezing breath straight at him. He runs straight into it, then drops into a long slide on his knees through the snow, under the torrent of blue-white fire, frost racing across his cloak and hair, and slides to a stop directly beneath the dragon's jaw.
+Sound: a massive roaring blast of frost, ice crackling across cloth, snow hissing under his slide.
+
+39–42s: Extreme close-up, time almost frozen: the dragon lowers its head and its enormous eye is inches from his face; his one open eye stares back, sharp and steady, frost on his eyelashes, a thin trail of breath steam between them.
+Sound: total silence except a single heartbeat and his breath.
+
+42–45s: Full speed: he drives the broken sword straight up into the cracked scale at the base of the dragon's throat. A warm gold burst explodes from the blade and a giant shockwave blasts out of the dragon's back, blowing a long straight path through the blizzard. Black-and-white impact frames. The dragon's crystal spikes shatter, it bleeds glowing blue, and it crashes down into the snow. Wide shot: the adventurer falls to his knees beside it, still holding the sword, as the blizzard slowly settles around them.
+Sound: one enormous ringing impact, a rolling boom across the mountains, the dragon's dying roar fading, then quiet wind.
+
+DIALOGUE (spoken in Japanese, exactly as written, no subtitles on screen):
+0–5s, ADVENTURER gasping as he gets up: 「まだ…終わってねえ。」
+15–21s, DRAGON slow and echoing: 「小さき者よ…なぜ立つ。」
+32–36s, DRAGON roaring: 「眠れ！」
+39–42s, ADVENTURER quietly, face to face: 「…見えた。」
+42–45s, ADVENTURER as he strikes: 「うおおおっ！」

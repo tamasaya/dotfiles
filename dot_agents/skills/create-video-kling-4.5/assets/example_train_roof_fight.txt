@@ -1,0 +1,47 @@
+SCENE CONTEXT
+30-second hand-drawn 2D anime fight on the roof of a speeding express train crossing mountains at dusk. The train is the third fighter: curves tilt the roof, tunnels force both flat, overhead signal gantries sweep through at head height. Exactly two characters: KAITO and RIN. Tone: wild, windy, desperate.
+
+CHARACTERS
+KAITO: man about 24, lean, spiky black hair blown flat by the wind, a long faded-red scarf, a black zip jacket open over a white T-shirt, grey cargo trousers, black boots with yellow laces. RIN: woman about 26, athletic, silver hair in a tight short braid, cropped olive bomber jacket, black fingerless gloves, dark-blue trousers tucked into tall white boots, a brass compass on a chain at her hip.
+
+LOCATION MAP
+The curved steel roof of a ten-car express train, each car 20 m long, with ribbed panels, round vents, a raised air-conditioning housing on every car and a 1 m gap between cars. The track runs along a cliff above a river gorge. Ahead: a short tunnel, then a long tunnel. Overhead: steel signal gantries every few seconds. At the end: a viaduct over the gorge.
+
+FIRST FRAME
+COMPOSITION: the message is that the ground itself wants them off. Camera on the roof panels at 0.2 m, 107° FOV, tilted 15° with the curve. RIN's boot drives across the right third toward KAITO's chest while he crouches low on the left third, one hand flat on the roof; his scarf streams straight back past the lens as the big blurred mass; the gorge drops away beyond the roof edge; a signal gantry is a small dark bar rushing in on the upper right. Lit pocket: the low orange sun flaring on her boot. Contrast pair: speed vs stillness.
+
+OPTICS
+On the roof at 100° to 107°. Gap jumps at 84°. Eye inserts at 47°. Gorge wide at 30° from a far cliff.
+
+CAMERA LIFE
+The camera is strapped to the moving roof: it sways, drops and lurches with every curve, bump and gust, the horizon tilting with the car. It runs low with the fighters, gets slapped by the scarf and the wind, and whips around on reactions. Impact frames are the one moment it holds perfectly still.
+
+SHOTS
+0:00–0:02 Camera on the roof panels, swaying. RIN's front kick lands on KAITO's guard; he skids backward on his heels two metres, sparks spraying from his boot studs.
+0:02–0:06 Camera low between them, lurching. A short exchange with both bent low for balance: her two quick punches, his forearm blocks, his sweep that she hops over, each of them slapping a palm onto the roof after every move.
+0:06–0:09 Camera ahead of them looking back, 107°. The train hits a curve: the roof tilts 10° and both slide toward the cliff side; KAITO hooks a vent with one hand, RIN grabs his scarf to stop herself, and the two are pulled face to face.
+0:09–0:11 Camera on the roof looking forward, held still, total wind roar. A signal gantry rushes at head height; both drop flat a frame before it sweeps over them.
+0:11–0:15 A burst of five micro-shots, each from a new swaying position: her elbow into his ribs; his headbutt; her compass swinging out on its chain; a boot stamping a dent into the panel; both rolling across the air-conditioning housing.
+0:15–0:18 Camera at the gap between cars, 84°. KAITO leaps the 1 m gap to the next car; RIN follows and lands short, one boot on the coupling below, hands gripping the roof edge.
+0:18–0:21 Camera macro on her gloved fingers slipping on the ribbed steel, then the tunnel mouth ahead swallowing the light; total silence except the wheels.
+0:21–0:24 Camera inside the dark tunnel, lit only by passing orange lamps strobing across them. KAITO pulls her up by the wrist; she uses the pull to swing a high kick, her leg rising directly up to his chin. Impact frame: orange screen with two black silhouettes.
+0:24–0:27 Camera at the tunnel exit, the train bursting onto the viaduct over the gorge. Both slam down flat on opposite thirds of the roof, gasping, the scarf flapping off KAITO's neck and away into the gorge.
+0:27–0:30 Camera low and wide on the roof, the sun setting on the right. RIN sits up, checks her compass and says in Japanese:「逆方向だ。」KAITO stares at the receding valley behind them.
+
+PHYSICS
+Every curve tilts the roof and both slide toward the low side. Every gust drags hair, scarf and jacket flat. Every heavy hit dents the thin panels. Sparks spray where boots skid. The tunnel air pushes them down. Nobody stands fully upright: knees bent, hands touching the roof between moves.
+
+LIGHTING
+Lock: low orange sun from the right on the roof and faces, blue mountain shadow on the left; strobing orange tunnel lamps in the dark; open warm dusk light on the viaduct.
+
+AUDIO
+The only music is the rhythm of the wheels on rail joints, speeding up through the fight like a drum. Roaring wind, a horn blast before each tunnel, clanging boots on steel, grunts, sparks, total silence except the wheels at 0:18–0:21, the tunnel roar, then open wind and distant birds.
+
+STYLE
+Late-90s cel anime shot on film: painted cels over gouache backgrounds, slightly soft confident line, two-tone cel shading, visible film grain and gentle gate weave, warm halation around the sun. Fight animation with bold smears, after-images, hand-drawn sparks and dust, strong poses and clear silhouettes. Animated on twos at 12 drawings per second, bursts on ones.
+
+QUALITY
+Crisp lines, stable faces, hair and outfits from the first frame to the last, well-drawn hands and feet, consistent colours, consistent screen direction, every hit readable.
+
+POSITIVE CONSTRAINTS
+Every frame is asymmetric: the subject sits on a third, the action line runs on a diagonal, and a blurred foreground object gives depth in every shot outside macro range. KAITO stays screen-left and RIN screen-right except where the gap jump is described. Each character keeps exactly the described look in every shot. All signs and train markings show abstract colour blocks and simple pictograms. Every spoken line is in Japanese. Shots are joined by hard cuts unless a move is described as continuous. No text, no subtitles, no logos.
