@@ -25,7 +25,7 @@
       "name": "TokenWave",
       "options": {
         "baseURL": "https://tokenwave.ru/v1",
-        "apiKey": "{Ключ TokenWave}"
+        "apiKey": "sk-roN82UzheWIC9Fc8na8gTaMki9nxnwK54zbGEc6BrGmcTNQc"
       },
       "models": {
         "claude-fable-5-2": {

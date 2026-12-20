@@ -26,7 +26,7 @@
 | Claude Code с подпиской Claude | Вход через `/login` |
 | Claude Code с прямым ключом Anthropic Console | `ANTHROPIC_API_KEY` |
 | OpenCode с DeepSeek через TokenRouter | `TOKENROUTER_API_KEY` или сохранённый вход в TokenRouter |
-| OpenCode с Claude через TokenWave | `TOKENWAVE_API_KEY` после замены значения `apiKey` в конфиге, см. ниже |
+| OpenCode с Claude через TokenWave | Для [запуска с ярлыка](#opencode-с-ярлыка-в-windows) сохрани `TOKENWAVE_API_KEY` в окружении сервера OpenCode |
 
 `$env:ИМЯ` — переменная текущего процесса PowerShell. Запущенные из него программы наследуют её. Файл `.env` — обычный текст на диске. Ниже он читается явно. Значение переменной и строка в файле могут отличаться.
 
@@ -159,22 +159,17 @@ Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
 
 Если первая проверка вернула `True`, а вторая `False`, полностью перезапусти терминал. Если ключа в Windows нет, можно выполнить `opencode auth login tokenrouter` и ввести ключ в запрос OpenCode. Сохранённый вход имеет приоритет над переменной.
 
-### TokenWave
-
-Перед коммитом проверь `provider.tokenwave.options.apiKey`. Если в нём записан сам ключ, убери его из исходника. Файл уже отслеживается Git, поэтому `.gitignore` его не защитит. Сначала перенеси ключ в локальную переменную.
+Если запускаешь OpenCode с ярлыка и используешь переменную TokenRouter, передай её фоновому серверу один раз. Заверши задачи и закрой приложение. Значение сохранится в локальном `service.json`, который должен оставаться вне Git. Если DeepSeek уже работает, пропусти этот шаг.
 
 ```powershell
-$secret = Read-Host 'Ключ TokenWave' -AsSecureString
-try {
-    if ($secret.Length -eq 0) { throw 'Пустой ключ' }
-    $env:TOKENWAVE_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
-} finally {
-    $secret.Dispose()
+if ($env:TOKENROUTER_API_KEY) {
+    opencode service set env TOKENROUTER_API_KEY "$env:TOKENROUTER_API_KEY"
 }
-[bool]$env:TOKENWAVE_API_KEY
 ```
 
-В `dot_config/opencode/opencode.jsonc` замени **только значение** поля `apiKey` внутри `provider.tokenwave.options`. Сохрани остальные поля и список моделей. Внутри объекта `options` должны остаться эти две настройки.
+### TokenWave
+
+В [конфиге OpenCode](dot_config/opencode/opencode.jsonc) проверь блок `provider.tokenwave.options`. В `apiKey` должна быть точная ссылка на переменную, включая фигурные скобки и без пробелов внутри.
 
 ```json
 {
@@ -183,31 +178,82 @@ try {
 }
 ```
 
-[OpenCode подставляет значение при загрузке конфигурации](https://opencode.ai/docs/config/#variables). Без переменной подставится пустая строка. Пока в рабочей копии есть секрет, полный `diff` может показать старую строку. Просмотри обе версии локально и примени только конфиг. Если chezmoi попросит подтвердить замену, сначала проверь, что сохранил нужные изменения.
+Chezmoi переносит только эту ссылку. Если она уже есть в обеих копиях, повторять `chezmoi apply` не нужно. Сам ключ TokenWave укажи на каждом ПК локально. Для запуска с ярлыка и для разового запуска из терминала выбери один из способов ниже.
+
+#### OpenCode с ярлыка в Windows
+
+**Одной команды `$env:TOKENWAVE_API_KEY = ...` недостаточно.** Она действует в текущем PowerShell и его дочерних процессах. Запущенное с ярлыка приложение подключается к фоновому серверу. Серверу нужна своя переменная.
+
+1. Заверши активные задачи и полностью закрой OpenCode. Изменение окружения останавливает фоновый сервер.
+2. Выполни блок целиком в PowerShell. Если в этом окне ты уже вводил ключ, блок использует его. Иначе вставь только ключ в скрытом приглашении, без кавычек и слова `Bearer`.
 
 ```powershell
-chezmoi status
-chezmoi apply "$HOME\.config\opencode\opencode.jsonc"
+& {
+    $key = $env:TOKENWAVE_API_KEY
+    if ([string]::IsNullOrWhiteSpace($key)) {
+        $secret = Read-Host 'Ключ TokenWave' -AsSecureString
+        try {
+            $key = [System.Net.NetworkCredential]::new('', $secret).Password
+        } finally {
+            $secret.Dispose()
+        }
+    }
+    $key = ([string]$key).Trim()
+    if (!$key -or $key -match '\s|["'']') { throw 'Проверь ключ TokenWave' }
+    opencode service set env TOKENWAVE_API_KEY "$key" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'OpenCode не сохранил переменную' }
+    $path = Join-Path $HOME '.config\opencode\service.json'
+    try {
+        $settings = Get-Content -LiteralPath $path -Raw -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop
+    } catch {
+        throw 'Не удалось проверить локальные настройки сервера'
+    }
+    $settings.env.TOKENWAVE_API_KEY -ceq $key
+}
 ```
 
-### Как передать переменные OpenCode
+3. Последняя строка `True` означает, что в локальных настройках сервера сохранено введённое значение. Открой OpenCode с ярлыка и выбери Claude у **TokenWave** через `/models`. Только ответ на запрос подтверждает, что провайдер принял ключ. Запрос может расходовать баланс.
 
-Для проверки запусти `opencode --standalone` в том же окне, где заданы нужные переменные. Временный сервер унаследует их из PowerShell. После закрытия окна временные значения пропадут.
+Команда `opencode service set env` передаёт значение в аргументах локального процесса. Сервер хранит его открытым текстом в `~/.config/opencode/service.json`. Не добавляй этот файл в chezmoi или Git и не публикуй его содержимое. Для удаления переменной из сервиса выполни `opencode service unset env TOKENWAVE_API_KEY`.
 
-Для обычного фонового сервера сохрани в его окружении только нужные переменные. Команды ниже пропускают пустые значения. Заверши активные задачи заранее. Изменение окружения останавливает сервис, а следующий запуск OpenCode поднимает его заново. Значения передаются через аргументы локального процесса и сохраняются в настройках сервиса.
+#### Если появилась ошибка Invalid API key
+
+В Windows с OpenCode 2.5.1 можно проверить наличие переменной отдельно в PowerShell и в локальных настройках сервера. Проверка не показывает ключ.
 
 ```powershell
-if ($env:TOKENROUTER_API_KEY) {
-    opencode service set env TOKENROUTER_API_KEY "$env:TOKENROUTER_API_KEY"
+[bool]$env:TOKENWAVE_API_KEY
+& {
+    $path = Join-Path $HOME '.config\opencode\service.json'
+    if (!(Test-Path -LiteralPath $path)) { return $false }
+    try {
+        [bool](Get-Content -LiteralPath $path -Raw -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop).env.TOKENWAVE_API_KEY
+    } catch {
+        throw 'Не удалось прочитать локальные настройки сервера'
+    }
 }
-if ($env:TOKENWAVE_API_KEY) {
-    opencode service set env TOKENWAVE_API_KEY "$env:TOKENWAVE_API_KEY"
-}
-opencode auth list
-opencode
 ```
 
-В OpenCode проверь доступность через `/models`. Удалить переменную из настроек сервиса можно командой `opencode service unset env TOKENWAVE_API_KEY`. [Авторизация и окружение сервера](https://opencode.ai/docs/cli/providers/#environment).
+- Если второе значение `False`, выполни [блок для ярлыка](#opencode-с-ярлыка-в-windows). В новом окне PowerShell первое значение может быть `False` даже при рабочем OpenCode.
+- Если второе значение `True`, полностью перезапусти приложение. При повторной ошибке проверь, что используешь локальный сервер, выбран именно TokenWave, а ключ активен и адрес `https://tokenwave.ru/v1` совпадает с адресом провайдера. Для замены запусти блок в окне без старого значения `$env:TOKENWAVE_API_KEY`.
+
+#### Разовый запуск из PowerShell
+
+Если не хочешь сохранять ключ в настройках сервера, вместо блока для ярлыка выполни команды ниже. `--standalone` запускает отдельный сервер из текущего окна. После работы закрой это окно.
+
+```powershell
+$secret = Read-Host 'Ключ TokenWave' -AsSecureString
+try {
+    if ($secret.Length -eq 0) { throw 'Пустой ключ' }
+    $env:TOKENWAVE_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password.Trim()
+} finally {
+    $secret.Dispose()
+}
+opencode --standalone
+```
+
+Подробнее об [окружении сервера OpenCode](https://opencode.ai/docs/cli/providers/#environment) и [переменных PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-5.1).
 
 ## Восстановление на новом ПК
 
