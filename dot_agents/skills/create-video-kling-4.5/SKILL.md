@@ -1,6 +1,8 @@
 ---
 name: kling45-anime-prompts
 description: Write director-grade prompts for Kling 4.5 on Higgsfield: anime fights, sports anime, transformations and manga-to-anime, in unusual hand-made styles with aggressive camera work, timed shot lists, native sound and music that lands on the cuts. Default output is a text-to-video prompt; it can also deliver a start-frame prompt, a start + end frame pair, a transformation scene, or the full manga-panel route (per manga page: a Nano Banana 3 manga page prompt plus ONE Kling prompt). Use whenever someone asks for a Kling 4.5 / Kling prompt, an AI anime fight, a sports anime clip, a transformation scene, a manga page turned into anime, a Soul Cinema or Nano Banana start frame for Kling, a 480p draft plan, or a fix for a broken Kling take — even if they only say "make me an anime scene".
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # Kling 4.5 anime prompts

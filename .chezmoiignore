@@ -1,11 +1,2 @@
-# Пути относительно домашней папки
-README.md
-AGENTS.md
-.config/chezmoi/chezmoi.toml
-.config/opencode/service.json
-.config/opencode/auth.json
-.local/share/opencode
-.local/share/opencode/**
-cache
-cache/**
-test
+**README.md
+archive

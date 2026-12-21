@@ -1,6 +1,8 @@
 ---
 name: "happydirector-v1"
 description: "Happydirector v1 — Happy Wan video director by Joey. Directs VFX-heavy, story-specific clips up to 45s: locked geography, framed shots, escalated effects, researched styles, and frame-by-frame render review."
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # Happydirector v1 — Happy Wan Director
